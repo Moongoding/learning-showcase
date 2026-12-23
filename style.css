@@ -41,7 +41,7 @@ section:not(#hero, #gallery) {
 
 section h3 {
   color: var(--color-cyan);
-  font-size: clamp(1.5rem, 3vw +0.8rem, 2.2rem);
+  font-size: clamp(1.5rem, calc(3vw + 0.8rem), 2.2rem);
   margin-bottom: 40px;
   text-align: center;
 }
@@ -396,5 +396,437 @@ footer a {
 
   #hero a:hover {
     background-color: #0597b1;
+  }
+}
+
+/* =========================================================
+   KEYFRAME ANIMATIONS & HOVER TRANSITIONS
+   ========================================================= */
+
+/* ---------- Keyframes ---------- */
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+  }
+
+  50% {
+    box-shadow: 0 0 26px rgba(6, 182, 212, 1), 0 0 46px rgba(6, 182, 212, 0.55);
+  }
+}
+
+@keyframes logoGlow {
+
+  0%,
+  100% {
+    text-shadow: 0 0 6px rgba(6, 182, 212, 0.45);
+  }
+
+  50% {
+    text-shadow: 0 0 16px rgba(6, 182, 212, 0.9);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes badgePulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.6);
+  }
+
+  50% {
+    box-shadow: 0 0 0 7px rgba(244, 63, 94, 0);
+  }
+}
+
+@keyframes floaty {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes shimmer {
+
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes shineSweep {
+  0% {
+    left: -75%;
+  }
+
+  100% {
+    left: 125%;
+  }
+}
+
+@keyframes bounceTicket {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Hero ---------- */
+
+#hero {
+  background-image: linear-gradient(120deg, var(--bg-card), var(--bg-dark), #172554, var(--bg-card));
+  background-size: 300% 300%;
+  animation: gradientShift 12s ease infinite;
+  overflow: hidden;
+}
+
+#hero h2,
+#hero h4,
+#hero p,
+#hero a {
+  animation: fadeInUp 0.8s ease both;
+}
+
+#hero h4 {
+  animation-delay: 0.15s;
+}
+
+#hero p {
+  animation-delay: 0.3s;
+}
+
+#hero a {
+  animation: fadeInUp 0.8s ease 0.45s both, pulseGlow 2.4s ease-in-out 1.3s infinite;
+}
+
+/* ---------- Header & Navigation ---------- */
+
+header h1 {
+  animation: logoGlow 3.5s ease-in-out infinite;
+}
+
+nav ul a {
+  position: relative;
+  display: inline-block;
+  transition: color 0.25s ease;
+}
+
+nav ul a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-cyan);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s ease;
+}
+
+nav ul a:hover::after,
+nav ul a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.menu-toggle:checked~nav {
+  animation: slideDown 0.3s ease both;
+}
+
+/* ---------- Lineup ---------- */
+
+#lineup ul li {
+  animation: floaty 4s ease-in-out infinite;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  border: 1px solid transparent;
+}
+
+#lineup ul li:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+#lineup ul li:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+#lineup ul li:nth-child(4) {
+  animation-delay: 1.2s;
+}
+
+#lineup ul li:nth-child(5) {
+  animation-delay: 1.6s;
+}
+
+#lineup ul li:nth-child(6) {
+  animation-delay: 2s;
+}
+
+#lineup .artist-card {
+  transition: transform 0.3s ease;
+}
+
+#lineup ul li:hover,
+#lineup ul li:focus-within {
+  outline: 1px solid var(--color-cyan);
+  border-color: var(--color-cyan);
+  box-shadow: 0 12px 28px -8px rgba(6, 182, 212, 0.55);
+}
+
+#lineup ul li:hover .artist-card,
+#lineup ul li:focus-within .artist-card {
+  transform: translateY(-8px);
+}
+
+#lineup .day-badge {
+  animation: badgePulse 2s ease-out infinite;
+}
+
+#lineup img {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+#lineup ul li:hover img {
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.7);
+}
+
+#lineup figcaption h4 {
+  transition: color 0.25s ease;
+}
+
+#lineup ul li:hover figcaption h4 {
+  color: var(--color-cyan);
+}
+
+/* ---------- Schedule ---------- */
+
+#schedule thead th {
+  background: linear-gradient(90deg, #06b6d4, #0891b2, #06b6d4);
+  background-size: 200% 100%;
+  animation: gradientShift 6s linear infinite;
+}
+
+#schedule tbody tr {
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#schedule tbody tr:hover {
+  box-shadow: inset 4px 0 0 var(--color-cyan);
+}
+
+#schedule tbody tr:hover td:not([colspan]) {
+  color: var(--color-cyan);
+}
+
+#schedule td[colspan="3"] {
+  background: linear-gradient(90deg, #1e293b, #334155, #1e293b);
+  background-size: 200% 100%;
+  animation: shimmer 5s linear infinite;
+  color: var(--color-cyan);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- Tickets ---------- */
+
+#tickets input,
+#tickets select {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+#tickets input:focus,
+#tickets select:focus {
+  outline: none;
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.25), 0 0 18px rgba(6, 182, 212, 0.45);
+  background-color: #111c33;
+}
+
+#tickets button[type='submit'] {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #06b6d4, #0891b2, #22d3ee, #06b6d4);
+  background-size: 220% 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#tickets button[type='submit']:hover {
+  background-color: transparent;
+  background-position: 100% 0;
+  box-shadow: 0 8px 20px -4px rgba(6, 182, 212, 0.7);
+  transform: translateY(-2px);
+  animation: gradientShift 3s linear infinite;
+}
+
+#tickets button[type='submit']::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+}
+
+#tickets button[type='submit']:hover::after {
+  animation: shineSweep 0.9s ease;
+}
+
+/* ---------- Gallery ---------- */
+
+#gallery figure {
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--bg-card);
+}
+
+#gallery img {
+  display: block;
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+#gallery figure:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.1) saturate(1.15);
+}
+
+#gallery figcaption {
+  padding: 12px 10px 14px;
+  text-align: center;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+#gallery figure:hover figcaption {
+  color: var(--color-cyan);
+  transform: translateY(-2px);
+}
+
+@supports (animation-timeline: view()) {
+  #gallery ul li {
+    animation: revealUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+}
+
+/* ---------- Floating Ticket Button ---------- */
+
+.floating-ticket-btn {
+  animation: bounceTicket 2.2s ease-in-out infinite;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.floating-ticket-btn:hover {
+  background-color: #facc15;
+  box-shadow: 0 8px 24px rgba(253, 224, 71, 0.55);
+  animation-play-state: paused;
+}
+
+/* ---------- Footer ---------- */
+
+footer a {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+footer a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+
+footer a:hover {
+  color: #67e8f9;
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.7);
+}
+
+footer a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Accessibility: Reduced Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
